@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+  In Tailwind v4, all theme customisation moves here via @theme.
+  This replaces the entire tailwind.config.js extend block.
+  The variable names map directly to utility class names:
+    --color-gold-400  → bg-gold-400, text-gold-400, border-gold-400, etc.
+    --font-display    → font-display
+    --animate-*       → animate-*
+*/
+@theme {
+  /* ── Custom colour palette ── */
+  --color-gold-300: #f0d080;
+  --color-gold-400: #e8c45a;
+  --color-gold-500: #d4a82a;
+  --color-gold-600: #b8900f;
+
+  --color-charcoal-800: #1a1a1f;
+  --color-charcoal-900: #111115;
+  --color-charcoal-950: #0a0a0d;
+
+  --color-stone-750: #2a2a30;
+
+  /* ── Custom font families ── */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", sans-serif;
+
+  /* ── Custom animations ── */
+  --animate-fade-up: fadeUp 0.5s ease forwards;
+  --animate-fade-in: fadeIn 0.3s ease forwards;
+  --animate-shimmer: shimmer 1.8s infinite;
+}
+
+/* Keyframe definitions must live outside @theme, in plain CSS */
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0a0a0d;
+    color: #e2e2e2;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #111115; }
+  ::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a40; }
+}
